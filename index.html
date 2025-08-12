@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AzzScript - Roblox Script Hub</title>
+    <style>
+        :root {
+            --primary: #121212;
+            --secondary: #1e1e1e;
+            --accent: #006ee6;
+            --highlight: #00a8ff;
+            --text: #ffffff;
+            --text-secondary: #b0b0b0;
+            --roblox-orange: #ff6b00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--secondary);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--roblox-orange);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--highlight);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--roblox-orange);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--highlight);
+            border-bottom: 2px solid var(--roblox-orange);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.rbxcdn.com/9c15d6a1b6a0e7b5a1a3a0a0a0a0a0a0') center/cover;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--highlight);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--roblox-orange);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: #e05d00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 107, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--highlight);
+            color: var(--highlight);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 168, 255, 0.1);
+        }
+
+        .script-form {
+            background-color: var(--secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+            display: none;
+        }
+
+        .script-form h2 {
+            margin-bottom: 1.5rem;
+            color: var(--highlight);
+            border-bottom: 2px solid var(--roblox-orange);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--highlight);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: var(--text);
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--roblox-orange);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: 'Roboto Mono', monospace;
+            line-height: 1.5;
+        }
+
+        .form-group #scriptImage {
+            background-color: transparent;
+            border: none;
+            padding: 0.5rem 0;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 1rem;
+            display: none;
+            border-radius: 5px;
+            border: 2px solid var(--roblox-orange);
+        }
+
+        .scripts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .script-card {
+            background-color: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .script-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            border-color: var(--highlight);
+        }
+
+        .script-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--roblox-orange);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .script-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--roblox-orange);
+        }
+
+        .script-content {
+            padding: 1.5rem;
+        }
+
+        .script-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--highlight);
+        }
+
+        .script-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .script-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .view-script-btn {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .script-detail {
+            background-color: var(--secondary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: none;
+            border: 1px solid #333;
+        }
+
+        .script-detail-header {
+            display: flex;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .script-detail-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 2rem;
+            border: 2px solid var(--roblox-orange);
+        }
+
+        .script-detail-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .script-detail-info h2 {
+            color: var(--highlight);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .script-detail-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .script-detail-content {
+            background-color: #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Roboto Mono', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .script-detail-content::before {
+            content: 'Lua';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background-color: var(--roblox-orange);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .copy-btn {
+            background-color: var(--roblox-orange);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background-color: #e05d00;
+        }
+
+        .copy-btn i {
+            font-size: 1.2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            padding: 0 1.5rem;
+        }
+
+        footer {
+            background-color: var(--secondary);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 2px solid var(--roblox-orange);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* Roblox-specific styles */
+        .roblox-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--highlight);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--roblox-orange);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--highlight);
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .script-detail-header {
+                flex-direction: column;
+            }
+
+            .script-detail-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+            }
+
+            nav ul li {
+                margin-left: 0;
+                margin-right: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Syntax highlighting for Lua */
+        .lua-keyword {
+            color: #569cd6;
+        }
+        .lua-string {
+            color: #ce9178;
+        }
+        .lua-number {
+            color: #b5cea8;
+        }
+        .lua-comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+        .lua-function {
+            color: #dcdcaa;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🧩</span>
+                Azz<span>Script</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="homeLink" class="active">Home</a></li>
+                    <li><a href="#" id="createLink">Upload Script</a></li>
+                    <li><a href="#">Exploit Scripts</a></li>
+                    <li><a href="#">GUI Scripts</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Roblox Script Hub</h1>
+            <p>Find and share the best Roblox scripts, exploits, and GUI scripts. Get free scripts for your favorite games!</p>
+            <a href="#" class="btn" id="createBtn"><i class="fas fa-upload"></i> Upload Script</a>
+        </section>
+
+        <div class="roblox-features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="feature-title">Exploit Scripts</h3>
+                <p class="feature-desc">Powerful scripts for popular exploit executors like Synapse, Krnl, and JJsploit</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3 class="feature-title">Lua Scripts</h3>
+                <p class="feature-desc">Optimized Lua scripts for Roblox game development and modding</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                <h3 class="feature-title">Game Scripts</h3>
+                <p class="feature-desc">Working scripts for popular games like Brookhaven, Blox Fruits, and more</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-secret"></i></div>
+                <h3 class="feature-title">GUI Scripts</h3>
+                <p class="feature-desc">Custom GUI scripts with easy-to-use interfaces for various Roblox games</p>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for Roblox scripts...">
+            <button class="btn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <section class="script-form" id="scriptForm">
+            <h2>Upload Roblox Script</h2>
+            <form id="scriptFormElement">
+                <div class="form-group">
+                    <label for="scriptTitle">Script Name</label>
+                    <input type="text" id="scriptTitle" placeholder="e.g. Infinite Yield FE" required>
+                </div>
+                <div class="form-group">
+                    <label for="scriptDescription">Description (What does it do?)</label>
+                    <textarea id="scriptDescription" placeholder="Describe your script and its features..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="scriptType">Script Type</label>
+                    <select id="scriptType" required>
+                        <option value="">Select type</option>
+                        <option value="exploit">Exploit Script</option>
+                        <option value="gui">GUI Script</option>
+                        <option value="game">Game Script</option>
+                        <option value="utility">Utility Script</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scriptGame">For Game (Optional)</label>
+                    <input type="text" id="scriptGame" placeholder="e.g. Blox Fruits, Brookhaven RP">
+                </div>
+                <div class="form-group">
+                    <label for="scriptExecutor">Recommended Executor (Optional)</label>
+                    <input type="text" id="scriptExecutor" placeholder="e.g. Synapse X, Krnl">
+                </div>
+                <div class="form-group">
+                    <label for="scriptImage">Script Preview Image (Optional)</label>
+                    <input type="file" id="scriptImage" accept="image/*">
+                    <img id="imagePreview" class="preview-image" alt="Preview">
+                </div>
+                <div class="form-group">
+                    <label for="scriptCode">Lua Script Code</label>
+                    <textarea id="scriptCode" placeholder="Paste your Lua script here..." required></textarea>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-upload"></i> Upload Script</button>
+            </form>
+        </section>
+
+        <section id="scriptsList">
+            <h2>Popular Roblox Scripts</h2>
+            <div class="scripts-container" id="scriptsContainer">
+                <!-- Script cards will be added here dynamically -->
+            </div>
+        </section>
+
+        <section class="script-detail" id="scriptDetail">
+            <button class="btn btn-secondary back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Back to Scripts</button>
+            <div class="script-detail-header">
+                <img id="detailImage" class="script-detail-image" src="https://via.placeholder.com/200x200?text=No+Preview" alt="Script Image">
+                <div class="script-detail-info">
+                    <h2 id="detailTitle">Script Title</h2>
+                    <div class="script-meta">
+                        <span id="detailType">Exploit Script</span>
+                        <span id="detailGame">For: Blox Fruits</span>
+                        <span id="detailDate">Posted: 2023-05-15</span>
+                    </div>
+                    <p class="script-detail-description" id="detailDescription">This is a description of the script and what it does.</p>
+                    <div class="script-meta">
+                        <span id="detailExecutor">Recommended: Synapse X</span>
+                        <span id="detailDownloads"><i class="fas fa-download"></i> 1,245 downloads</span>
+                    </div>
+                </div>
+            </div>
+            <div class="script-detail-content" id="detailContent">
+                -- Script content will appear here
+                -- With syntax highlighting for Lua
+            </div>
+            <button class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> Copy Script</button>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 AzzScript - Roblox Script Hub. Not affiliated with Roblox Corporation.</p>
+    </footer>
+
+    <script>
+        // Sample data for Roblox scripts
+        const sampleScripts = [
+            {
+                id: 1,
+                title: "Infinite Yield FE",
+                description: "The most popular admin script for Roblox. Features over 150 commands for moderation, fun, and utility.",
+                type: "exploit",
+                game: "All Games",
+                executor: "Synapse X/Krnl",
+                code: `-- Infinite Yield FE
+-- Version 5.0.2
+
+local InfiniteYield = loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+
+-- Main Features
+local cmds = {
+    "fly - Enables flight mode",
+    "noclip - Walk through walls",
+    "esp - See players through walls",
+    "bring [player] - Teleport player to you",
+    "goto [player] - Teleport to player",
+    "kill [player] - Kill a player",
+    "heal - Restore your health",
+    "speed [number] - Change walk speed",
+    "jump [number] - Change jump power",
+    "tool [name] - Give yourself a tool",
+    "invis - Become invisible",
+    "freeze [player] - Freeze a player",
+    "thaw [player] - Unfreeze a player",
+    "admin [player] - Give admin to player",
+    "unadmin [player] - Remove admin from player"
+}
+
+-- GUI Setup
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextBox = Instance.new("TextBox")
+local ScrollingFrame = Instance.new("ScrollingFrame")
+
+-- [Rest of the script would be here...]`,
+                image: "https://images.rbxcdn.com/9c15d6a1b6a0e7b5a1a3a0a0a0a0a0a0",
+                date: "2023-05-10",
+                downloads: 12543
+            },
+            {
+                id: 2,
+                title: "Blox Fruits Auto Farm",
+                description: "Automatically farms for you in Blox Fruits. Auto attacks NPCs, collects fruits, and more.",
+                type: "game",
+                game: "Blox Fruits",
+                executor: "Synapse X",
+                code: `-- Blox Fruits Auto Farm
+-- Version 3.2.1
+
+-- Services
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+
+-- Variables
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local rootPart = character:WaitForChild("HumanoidRootPart")
+
+-- Configuration
+local farmDistance = 20
+local attackDelay = 0.5
+local targetedNPC = nil
+
+-- Find nearest NPC
+local function findNearestNPC()
+    local closest = nil
+    local dist = math.huge
+    
+    for _, npc in pairs(Workspace.NPCs:GetChildren()) do
+        if npc:FindFirstChild("Humanoid") and npc.Humanoid.Health > 0 then
+            local npcPos = npc:FindFirstChild("HumanoidRootPart").Position
+            local mag = (rootPart.Position - npcPos).Magnitude
+            
+            if mag < dist and mag < farmDistance then
+                closest = npc
+                dist = mag
+            end
+        end
+    end
+    
+    return closest
+end
+
+-- Auto Farm Loop
+while true do
+    targetedNPC = findNearestNPC()
+    
+    if targetedNPC then
+        -- Move to NPC
+        humanoid:MoveTo(targetedNPC.HumanoidRootPart.Position)
+        
+        -- Attack
+        game:GetService("ReplicatedStorage").Remotes.Damage:FireServer(
+            targetedNPC,
+            math.random(100, 500)
+        )
+    end
+    
+    wait(attackDelay)
+end`,
+                image: "https://images.rbxcdn.com/9c15d6a1b6a0e7b5a1a3a0a0a0a0a0a0",
+                date: "2023-05-12",
+                downloads: 8742
+            },
+            {
+                id: 3,
+                title: "DarkHub V3",
+                description: "Premium script hub with GUI for multiple games including Arsenal, Murder Mystery 2, and more.",
+                type: "gui",
+                game: "Multiple Games",
+                executor: "Synapse X",
+                code: `-- DarkHub V3
+-- Universal Script Hub
+
+-- Load Library
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robobo2022/UI-Librarys/main/DarkHub%20V3"))()
+
+-- Create Window
+local Window = Library:CreateWindow("DarkHub V3", "Premium Script Hub")
+
+-- Tabs
+local MainTab = Window:CreateTab("Main")
+local PlayerTab = Window:CreateTab("Player")
+local VisualsTab = Window:CreateTab("Visuals")
+
+-- Main Features
+MainTab:CreateButton("Aimbot", function()
+    -- Aimbot code
+    Library:Notify("Aimbot activated!")
+end)
+
+MainTab:CreateToggle("Auto Farm", false, function(state)
+    -- Auto Farm code
+    if state then
+        Library:Notify("Auto Farm enabled")
+    else
+        Library:Notify("Auto Farm disabled")
+    end
+end)
+
+-- Player Modifications
+PlayerTab:CreateSlider("Walk Speed", 16, 100, 16, function(value)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = value
+end)
+
+PlayerTab:CreateSlider("Jump Power", 50, 200, 50, function(value)
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = value
+end)
+
+-- Visuals
+VisualsTab:CreateToggle("ESP", false, function(state)
+    -- ESP code
+    if state then
+        Library:Notify("ESP enabled")
+    else
+        Library:Notify("ESP disabled")
+    end
+end)
+
+-- Game Specific
+if game.PlaceId == 286090429 then -- Arsenal
+    local ArsenalTab = Window:CreateTab("Arsenal")
+    ArsenalTab:CreateToggle("Silent Aim", false, function(state)
+        -- Silent Aim code
+    end)
+end
+
+-- [Rest of the GUI code...]`,
+                image: "https://images.rbxcdn.com/9c15d6a1b6a0e7b5a1a3a0a0a0a0a0a0",
+                date: "2023-05-14",
+                downloads: 6521
+            }
+        ];
+
+        // DOM Elements
+        const scriptForm = document.getElementById('scriptForm');
+        const scriptsList = document.getElementById('scriptsList');
+        const scriptsContainer = document.getElementById('scriptsContainer');
+        const scriptDetail = document.getElementById('scriptDetail');
+        const createBtn = document.getElementById('createBtn');
+        const backBtn = document.getElementById('backBtn');
+        const homeLink = document.getElementById('homeLink');
+        const createLink = document.getElementById('createLink');
+        const scriptFormElement = document.getElementById('scriptFormElement');
+        const imageInput = document.getElementById('scriptImage');
+        const imagePreview = document.getElementById('imagePreview');
+        const copyBtn = document.getElementById('copyBtn');
+
+        // Detail elements
+        const detailTitle = document.getElementById('detailTitle');
+        const detailDescription = document.getElementById('detailDescription');
+        const detailType = document.getElementById('detailType');
+        const detailGame = document.getElementById('detailGame');
+        const detailDate = document.getElementById('detailDate');
+        const detailExecutor = document.getElementById('detailExecutor');
+        const detailDownloads = document.getElementById('detailDownloads');
+        const detailContent = document.getElementById('detailContent');
+        const detailImage = document.getElementById('detailImage');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderScripts(sampleScripts);
+            applySyntaxHighlighting();
+        });
+
+        // Event Listeners
+        createBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            scriptsList.style.display = 'none';
+            scriptForm.style.display = 'block';
+            scriptDetail.style.display = 'none';
+            document.querySelector('nav ul li a.active').classList.remove('active');
+            createLink.classList.add('active');
+        });
+
+        createLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            scriptsList.style.display = 'none';
+            scriptForm.style.display = 'block';
+            scriptDetail.style.display = 'none';
+            document.querySelector('nav ul li a.active').classList.remove('active');
+            e.target.classList.add('active');
+        });
+
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            scriptsList.style.display = 'block';
+            scriptForm.style.display = 'none';
+            scriptDetail.style.display = 'none';
+            document.querySelector('nav ul li a.active').classList.remove('active');
+            e.target.classList.add('active');
+        });
+
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            scriptsList.style.display = 'block';
+            scriptDetail.style.display = 'none';
+            document.querySelector('nav ul li a.active').classList.remove('active');
+            homeLink.classList.add('active');
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    imagePreview.src = event.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        scriptFormElement.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('scriptTitle').value;
+            const description = document.getElementById('scriptDescription').value;
+            const type = document.getElementById('scriptType').value;
+            const game = document.getElementById('scriptGame').value || "All Games";
+            const executor = document.getElementById('scriptExecutor').value || "Any Executor";
+            const code = document.getElementById('scriptCode').value;
+            const image = imagePreview.src || 'https://via.placeholder.com/300x200?text=No+Preview';
+            
+            const newScript = {
+                id: sampleScripts.length + 1,
+                title,
+                description,
+                type,
+                game,
+                executor,
+                code,
+                image,
+                date: new Date().toISOString().split('T')[0],
+                downloads: 0
+            };
+            
+            sampleScripts.unshift(newScript);
+            renderScripts(sampleScripts);
+            
+            // Reset form
+            scriptFormElement.reset();
+            imagePreview.style.display = 'none';
+            
+            // Show scripts list
+            scriptsList.style.display = 'block';
+            scriptForm.style.display = 'none';
+            homeLink.classList.add('active');
+            createLink.classList.remove('active');
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = detailContent.textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Script';
+                }, 2000);
+            });
+        });
+
+        // Functions
+        function renderScripts(scripts) {
+            scriptsContainer.innerHTML = '';
+            
+            scripts.forEach(script => {
+                const scriptCard = document.createElement('div');
+                scriptCard.className = 'script-card';
+                scriptCard.innerHTML = `
+                    <div class="script-badge">${script.type.toUpperCase()}</div>
+                    <img src="${script.image}" alt="${script.title}" class="script-image">
+                    <div class="script-content">
+                        <h3 class="script-title">${script.title}</h3>
+                        <p class="script-description">${script.description}</p>
+                        <div class="script-meta">
+                            <span>For: ${script.game}</span>
+                            <span><i class="fas fa-download"></i> ${script.downloads.toLocaleString()}</span>
+                        </div>
+                        <a href="#" class="btn btn-secondary view-script-btn" data-id="${script.id}"><i class="fas fa-code"></i> View Script</a>
+                    </div>
+                `;
+                
+                scriptsContainer.appendChild(scriptCard);
+            });
+            
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-script-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const scriptId = parseInt(btn.getAttribute('data-id'));
+                    viewScript(scriptId);
+                });
+            });
+        }
+
+        function viewScript(id) {
+            const script = sampleScripts.find(s => s.id === id);
+            if (script) {
+                detailTitle.textContent = script.title;
+                detailDescription.textContent = script.description;
+                detailType.textContent = script.type.charAt(0).toUpperCase() + script.type.slice(1);
+                detailGame.textContent = "For: " + script.game;
+                detailDate.textContent = "Posted: " + script.date;
+                detailExecutor.textContent = "Recommended: " + script.executor;
+                detailDownloads.innerHTML = `<i class="fas fa-download"></i> ${script.downloads.toLocaleString()} downloads`;
+                detailContent.textContent = script.code;
+                detailImage.src = script.image;
+                
+                // Apply syntax highlighting
+                applySyntaxHighlighting();
+                
+                scriptsList.style.display = 'none';
+                scriptDetail.style.display = 'block';
+            }
+        }
+
+        function applySyntaxHighlighting() {
+            const codeElement = document.getElementById('detailContent');
+            if (!codeElement) return;
+            
+            let code = codeElement.textContent;
+            
+            // Basic Lua syntax highlighting
+            code = code
+                // Comments
+                .replace(/--.*$/gm, '<span class="lua-comment">$&</span>')
+                // Strings
+                .replace(/(['"])(?:\\.|(?!\1).)*\1/g, '<span class="lua-string">$&</span>')
+                // Numbers
+                .replace(/\b\d+\.?\d*\b/g, '<span class="lua-number">$&</span>')
+                // Keywords
+                .replace(/\b(function|end|if|then|else|elseif|for|while|do|repeat|until|in|and|or|not|local|return|break)\b/g, 
+                    '<span class="lua-keyword">$&</span>')
+                // Functions
+                .replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)\s*(?=\()/g, '<span class="lua-function">$1</span>');
+            
+            codeElement.innerHTML = code;
+        }
+    </script>
+</body>
+</html>
